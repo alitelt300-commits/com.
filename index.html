@@ -60,7 +60,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .tatoggle:hover{background:var(--accent);color:#fff}
 
 .fab{position:fixed;top:calc(env(safe-area-inset-top,0px) + .6rem);z-index:20;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--accent);background:var(--card);color:var(--text);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#tt{right:.7rem}#bell{right:3.6rem}
+#tt{right:.7rem}#bell{right:3.6rem}#acc{right:6.5rem}
 .fab:focus-visible,.pbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .badge-n{position:absolute;top:-.35rem;right:-.35rem;min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:99px;background:#d6452d;color:#fff;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center}
 .badge-n.on{display:flex}
@@ -89,7 +89,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 
 .snbox{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}
 .snbox input,.snbox select,.ta{font:inherit;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none}
-.snbox input,.snbox select{flex:1 1 11rem}
+.snbox input,.snbox select{flex:1 1 11rem;min-width:0;max-width:100%}
 .ta{width:100%;resize:vertical}
 .snbox input:focus,.snbox select:focus,.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,134,43,.18)}
 .snbox button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:.6rem 1.2rem;cursor:pointer}
@@ -97,15 +97,6 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
 .chead .btn{margin:0;font-size:.8rem;padding:.1rem .6rem;background:none;cursor:pointer;font-family:inherit}
 
-.glist{display:flex;flex-direction:column;gap:.6rem}
-.gc{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.7rem .8rem}
-.gc .gt{display:flex;align-items:flex-start;gap:.6rem;font-weight:600;cursor:pointer}
-.gc .gt input{width:1.15rem;height:1.15rem;margin-top:.2rem;flex:none}
-.gc .gr{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
-.gc .gr label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted)}
-.gc .gr select{font:inherit;font-size:1rem;padding:.55rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
-.gc .gr select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,134,43,.18)}
-.gempty{padding:1.2rem;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .xwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .xl{width:100%;min-width:600px;border-collapse:collapse}
 .xl th,.xl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;text-align:left}
@@ -127,12 +118,35 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .qopt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .qexp{margin:.6rem 0;padding:.7rem 1rem;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
 .qscore{font-size:2rem;font-weight:800;color:var(--accent);text-align:center;margin:.5rem 0}
+@media (max-width:640px){
+#gtbl{min-width:0}
+#gtbl thead{display:none}
+#gtbl,#gtbl tbody{display:block}
+#gtbl tr{display:grid;grid-template-columns:2.8rem 1fr 1fr;border-bottom:1px solid var(--line)}
+#gtbl tr:last-child{border-bottom:0}
+#gtbl td{border:0!important;display:block;min-width:0}
+#gtbl td.gt-k{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:auto!important}
+#gtbl td.gt-n{grid-column:2/4;font-weight:600;padding:.6rem .6rem .1rem!important}
+#gtbl td.gt-h,#gtbl td.gt-g{padding:0 .4rem .6rem .6rem}
+#gtbl td.gt-h:before,#gtbl td.gt-g:before{content:attr(data-l);display:block;font-size:.75rem;color:var(--muted)}
+#gtbl td select{border:1px solid var(--line)!important;border-radius:8px;padding:.5rem!important;background:var(--bg)!important}
+#gtbl td[colspan]{grid-column:1/-1}
+}
+.stack{display:flex;flex-direction:column;gap:.5rem;margin:.5rem 0 1rem}
+.stack input,.stack select,.stack textarea{font:inherit;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none;width:100%}
+.stack input:focus,.stack select:focus,.stack textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,134,43,.18)}
+.stack button,.row button.pbtn{cursor:pointer}
+.stack button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:.6rem 1.2rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.4}
 </style>
 
 </head>
 <body>
 <button id="bell" class="fab" type="button" aria-label="Announcements">🔔<span id="bn" class="badge-n"></span></button>
 <button id="tt" class="fab" type="button"></button>
+<button id="acc" class="fab" type="button" aria-label="Sign in" style="display:none">👤</button>
+<div id="aov" class="ov" role="dialog" aria-modal="true" aria-label="Account"><div class="panel"><div class="phead"><h2>Account</h2><button id="ac" class="pbtn" type="button">Close</button></div><div id="abody"></div></div></div>
 <div id="ov" class="ov" role="dialog" aria-modal="true" aria-label="Announcements"><div class="panel">
  <div class="phead"><h2>Announcements</h2><button id="pc" class="pbtn" type="button">Close</button></div>
  <div id="notifbox" style="margin-bottom:.8rem"></div>
@@ -143,7 +157,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
   <h1>Faculty of Computers and Artificial Intelligence</h1>
   <p>Cairo University</p>
   <p>Class of 2025 / 2029</p>
-  <nav><a href="#doctors">Doctors</a><a href="#tas">TAs</a><a href="#courses">Lectures</a><a href="#study">Study</a><a href="#gpa">GPA</a><a href="#drive">Drive</a><a href="#admins">Admins</a></nav>
+  <nav><a href="#doctors">Doctors</a><a href="#tas">TAs</a><a href="#courses">Lectures</a><a href="#study">Study</a><a href="#gpa">GPA</a><a href="#drive">Drive</a><a href="#admins">Admins</a><a href="#dash" id="navdash" style="display:none">Dashboard</a></nav>
 </header>
 <main>
   <section id="doctors"><h2>Doctors</h2>
@@ -157,7 +171,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
   <p class="count" id="ct"></p>
   <div class="grid dir" id="talist"></div></section>
   <section id="courses"><h2>Lectures · Term 1, 2026/2027</h2><p class="note">Second Level. Sections and labs depend on your S-number (coming soon).</p><div class="tabs" id="tabs"></div><div class="grid" id="crs"></div></section>
-  <section id="drive"><h2>Class Drive</h2><div class="card"><h3>Class of 25/29 Drive</h3><div class="sub">Lecture slides, notes, assignments and past exams.</div><a class="btn" href="https://drive.google.com/drive/folders/1n3KgYV0IJU8zsqvitfGdt4z3gk4gV-nd?usp=drive_link" target="_blank" rel="noopener">Open Google Drive</a></div></section>
+  <section id="drive"><h2>Class Drive</h2><div class="card"><h3>Class of 25/29 Drive</h3><div class="sub">Lecture slides, notes, assignments and past exams.</div><a id="drivelink" class="btn" href="https://drive.google.com/drive/folders/1n3KgYV0IJU8zsqvitfGdt4z3gk4gV-nd?usp=drive_link" target="_blank" rel="noopener">Open Google Drive</a></div></section>
   <section id="study"><h2>My study space</h2>
   <p class="hint">The tables are yours. They are saved on your own device, and nobody else can see them.</p>
   <div id="vtrack">
@@ -169,7 +183,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
   <section id="gpa"><h2>GPA calculator</h2>
   <p class="hint">Pick your level, tick the courses you want to include, and choose the grade for each one. Your GPA shows below. You can change the credit hours. Everything is saved on your own device.</p>
   <div class="snbox"><select id="glevel" aria-label="Level"></select><input id="gq" type="search" placeholder="Search any course in the whole faculty..." autocomplete="off" aria-label="Search courses"></div>
-  <div id="gbody" class="glist"></div>
+  <div class="xwrap"><table class="xl" id="gtbl"><thead><tr><th><span class="sr">Include</span></th><th>Course</th><th>Credit hours</th><th>Grade</th></tr></thead><tbody id="gbody"></tbody></table></div>
   <div class="snbox" style="margin-top:.8rem"><button id="gclr" type="button">Clear all</button></div>
   <div class="grid" style="margin-top:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="card"><h3>Your GPA</h3><div class="qscore" id="gterm">-</div></div><div class="card"><h3>Earned hours</h3><div class="qscore" id="gearn">-</div><div class="note" id="ghrs" aria-live="polite"></div></div></div>
   <h3 class="grp">Cumulative GPA (optional)</h3>
@@ -177,6 +191,7 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
   <div class="snbox"><input id="gpg" type="number" step="0.01" min="0" max="4" placeholder="Previous GPA" aria-label="Previous GPA"><input id="gph" type="number" min="0" max="400" placeholder="Previous registered hours" aria-label="Previous registered hours"></div>
   <div class="card"><h3>Cumulative GPA</h3><div class="qscore" id="gcum">-</div></div>
 </section>
+  <section id="dash"><h2>Admin dashboard</h2><div id="dashbody"></div></section>
   <section id="admins"><h2>Admins</h2><div class="grid" id="adm"></div></section>
 </main>
 <footer>FCAI-CU · Class of 25/29 · <span class="note">Sample data, to be replaced with real info</span></footer>
@@ -208,6 +223,7 @@ const admins=[
  {name:"Mai",role:"Admin",contact:"https://wa.me/201118051436",label:"WhatsApp · 01118051436"},
  {name:"Habiba",role:"Admin",contact:"https://wa.me/201285853065",label:"WhatsApp · 01285853065"}
 ];
+
 const L=(day,time,course,doc,A,B,note)=>({day,time,course,doc,A,B,note});
 const IF="I. Farag Hall",AS="Al-Shafei Hall";
 const lectures=[
@@ -231,7 +247,7 @@ const other=[
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // ===== This term's TAs: [name, email, course]. Put the course name exactly as in the doctors list (Math-3, Statistics-2, Logic Design, OOP, Network, OR & DS, Software Engineering, Entrepreneurship). Empty course = shown in a general group =====
 const termTAs=[
- ["Maya Ahmed Kamal","mayakamal@fci-cu.edu.eg","OOP"],
+ ["Maya Ahmed Kamal","mayaahmedKamal@fci-cu.edu.eg","OOP"],
  ["Mennat Allah Mamdouh","m.asfour@fci-cu.edu.eg","OOP"],
  ["Hager Mahmoud Ashry","hager.ashry@fci-cu.edu.eg","OOP"],
  ["Andrew Maher","andrewmaher@fci-cu.edu.eg","OOP"],
@@ -252,7 +268,6 @@ const termTAs=[
  ["Mohammed Mahmoud Saad El-din El-Khawlany","m.saadelden@fci-cu.edu.eg","Network"],
  ["Sara Magdy Abdelmonem","s.magdy@fci-cu.edu.eg","Network"],
  ["Toqa Tawfiq Gharib Mohamed","t.tawfiq@fci-cu.edu.eg","Network"],
- ["Yomna Ismail Fathy","yomnafathy@fci-cu.edu.eg","Network"],
  ["Hayam Gamal Mohamed","hayam@fci-cu.edu.eg","OR & DS"],
  ["Areej Mohamed Mamdouh Zaki","areej.m.zaki@fci-cu.edu.eg","OR & DS"],
  ["Sally Saad Kassem","s.kassem@fci-cu.edu.eg","OR & DS"],
@@ -261,8 +276,7 @@ const termTAs=[
  ["Nesma Mostafa Zaki","n.mostafa@fci-cu.edu.eg","Entrepreneurship"],
  ["Zeinab Adel Farid El-Ghobashy","Zeinab@fci-cu.edu.eg","Entrepreneurship"],
  ["Rana Abdelkader","r.abdelkader@fci-cu.edu.eg","Logic Design"],
- ["Ali Farouk Ali Mohamed Khalifa","a.farouk@fci-cu.edu.eg","Logic Design"],
- ["Yomna Ismail Fathy","yomnafathy@fci-cu.edu.eg","Logic Design"]
+ ["Ali Farouk Ali Mohamed Khalifa","a.farouk@fci-cu.edu.eg","Logic Design"]
 ];
 const byCourse={};doctors.forEach(d=>(byCourse[d.course]=byCourse[d.course]||[]).push(d));
 const staffDocs=[["Prof.","Ibrahim Farag Abd El-Rahman","i.farag@fci-cu.edu.eg","Computer Science",""],["Assoc.Prof.","Akram Ibrahim Mohamed Salah","akram.salah@fci-cu.edu.eg","Computer Science",""],["Prof.","Salwa Elgamal","s.elgamal@fci-cu.edu.eg","Computer Science",""],["Prof.","Aly Aly Fahmy","a.fahmy@fci-cu.edu.eg","Computer Science",""],["Prof.","Hesham Ahmed Hassan Mohamed","h.hassan@fci-cu.edu.eg","Computer Science",""],["Prof.","Fatma Abd El-Sattar Omara","f.omara@fci-cu.edu.eg","Computer Science",""],["Prof.","Reem Bahgat","r.bahgat@fci-cu.edu.eg","Computer Science",""],["Prof.","Khaled Fouad Sayed Shaalan","k.shaalan@fci-cu.edu.eg","Computer Science",""],["Prof.","Amr Ahmed Badr","amr.badr@fci-cu.edu.eg","Computer Science",""],["Prof.","Samhaa Rafie Adel Elbeltagi","s.elbeltagy@fci-cu.edu.eg","Computer Science",""],["Prof.","Abeer Mohamed El-Korani Mohamed","a.korani@fci-cu.edu.eg","Computer Science","Head of Computer Science Dept."],["Assoc. Prof.","Samir Abdel Rahman","s.abdelrahman@fci-cu.edu.eg","Computer Science",""],["Assoc. Prof.","Amr Atef Kamel Hassanien","a.kamel@fci-cu.edu.eg","Computer Science",""],["Assoc. Prof.","Khaled Tawfik Hassan Wasif","kwassif@fci-cu.edu.eg","Computer Science",""],["Assoc. Prof.","Ahmed Shawky Moussa","a.moussa@fci-cu.edu.eg","Computer Science",""],["Assoc. Prof.","Sherif Essam El-Din Khattab","s.khattab@fci-cu.edu.eg","Computer Science",""],["Dr.","Mostafa Reda Abdallah El-Tantawy","m.reda@fci-cu.edu.eg","Computer Science",""],["Dr.","Mohammad El-Ramly","m.elramy@fci-cu.edu.eg","Computer Science",""],["Dr.","Ali Ahmed Ali Ahmed","a.ahmed@fci-cu.edu.eg","Computer Science",""],["Dr.","Basheer Abd El Fatah","basheer@fci-cu.edu.eg","Computer Science",""],["Dr.","Emad Nabil","e.nabil@fci-cu.edu.eg","Computer Science",""],["Dr.","Nouh Sabri Elmitwally","nouh.sabri@fci-cu.edu.eg","Computer Science",""],["Dr.","Mohamed Nassef Fattoh","m.nassef@fci-cu.edu.eg","Computer Science",""],["Dr.","Hanaa Baiomy Ali Mobarz","h.mobarz@fci-cu.edu.eg","Computer Science",""],["Dr.","Soha Hassan MahmoudMakady","s.makady@fci-cu.edu.eg","Computer Science",""],["Dr.","Cherry Ahmed","c.ahmed@fci-cu.edu.eg","Computer Science",""],["Dr.","Amin Mohamed Allam","a.allam@fci-cu.edu.eg","Computer Science",""],["Dr.","Lamia Abo Zaid","l.abozaid@fci-cu.edu.eg","Computer Science",""],["Dr.","Waleed Ahmed Fouad","w.fouad@fci-cu.edu.eg","Computer Science",""],["Dr.","Eman Hossny","e.hossny@fci-cu.edu.eg","Computer Science",""],["Dr.","Sara Maadawy Hassan","s.maadawy@fci-cu.edu.eg","Computer Science",""],["Dr.","Sabah Sayed","s.sayed@fci-cu.edu.eg","Computer Science",""],["Assoc. Prof.","Sherif Abd El-Megeed Mazen","s.mazen@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Ali Hamed Elbastawesy","alibasta@fci-cu.edu.eg","Information Systems",""],["Prof.","Galal Hassan Galal-Edeen","galal@fci-cu.edu.eg","Information Systems",""],["Prof.","Mohamed E. El-Sharkawi","m.elsharkawi@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Mohamed Nour Eldien","m.nour@fci-cu.edu.eg","Information Systems",""],["Prof.","Hoda Mokhtar Omar Mokhtar","h.mokhtar@fci-cu.edu.eg","Information Systems","Head of Information Systems Dept."],["Prof.","Ehab Ezat Sharaf El-deen","e.ezat@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Hatem Mohamed Abd El-Monem El-Kadi","hkadi@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Ahmed Mahmoud Hani Awad","a.gaafar@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Amal Elgammal","a.elgammal@fci-cu.edu.eg","Information Systems",""],["Assoc. Prof.","Neamat Abdelhady","n.eltazi@fci-cu.edu.eg","Information Systems",""],["Dr.","Sherien Farouk Hamed Ghoneim","s.ghoneim@fci-cu.edu.eg","Information Systems",""],["Dr.","Osama Mostafa Mohamed Ismael","osama@fci-cu.edu.eg","Information Systems",""],["Dr.","Hanan Moussa","h.moussa@fci-cu.edu.eg","Information Systems",""],["Dr.","Waleed Helmy Abd El-Hafeez","w.helmy@fci-cu.edu.eg","Information Systems",""],["Dr.","Ayman Taha Farahat","a.taha@fci-cu.edu.eg","Information Systems",""],["Dr.","Neveen Elgamal","n.elgamal@fci-cu.edu.eg","Information Systems",""],["Dr.","Ayman Ramadan Elkilany","a.ramadan@fci-cu.edu.eg","Information Systems",""],["Dr.","Abdeltawab Hendawi","a.hendawi@fci-cu.edu.eg","Information Systems",""],["Dr.","Noha Nagy Mohy Abd El-Rahman","n.nagy@fci-cu.edu.eg","Information Systems",""],["Dr.","Iman Mohamed Atef Helal","i.helal@fci-cu.edu.eg","Information Systems",""],["Dr.","Amany Hassan Badr El-Deen Easa","a.hassan@fci-cu.edu.eg","Information Systems",""],["Prof.","Fathy Aamer","f.aamer@fci-cu.edu.eg","Information Technology",""],["Prof.","Mohamed Gamal Eldien Darwish","g.darwish@fci-cu.edu.eg","Information Technology",""],["Prof.","Hoda Onsi","h.onsi@fci-cu.edu.eg","Information Technology",""],["Prof.","Iman Aly Saroit","i.saroit@fci-cu.edu.eg","Information Technology",""],["Prof.","Reda Abd Elwahab","r.abdelwahab@fci-cu.edu.eg","Information Technology","Dean"],["Prof.","Mahmoud A. Essmael shoman","m.essmael@fci-cu.edu.eg","Information Technology","Vice Dean of Research & Higher Studies"],["Prof.","Aboul Ella Hassanien","aboitcairo@fci-cu.edu.eg","Information Technology",""],["Prof.","Khaled Mostafa","khaledms@fci-cu.edu.eg","Information Technology",""],["Prof.","Hesham Elmahdy","ehesham@fci-cu.edu.eg","Information Technology",""],["Prof.","Neamat Elgayar","n.elgayar@fci-cu.edu.eg","Information Technology",""],["Prof.","Sherif Mahdy Abdou","s.abdou@fci-cu.edu.eg","Information Technology","Head of Information Technology Dept."],["Prof.","Haitham Hamza","hhamza@fci-cu.edu.eg","Information Technology",""],["Prof.","Nivin Abo El-Hadid Ghamry","nivin@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Mohamed Mahmoud Abd Eldayem","mdayem@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Iman Atef Mohamed Elazab","i.elazab@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Amira Mohamed Kotb Nasr","a.kotb@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Moataz Elsaban","m.elsaban@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Eid Mohamed Emary","e.emary@fci-cu.edu.eg","Information Technology",""],["Assoc. Prof.","Sanaa Mohamed Ahmed Taha","staha@fci-cu.edu.eg","Information Technology",""],["Dr.","Mohamed Ahmed Ahmed Refaey","m.refaey@fci-cu.edu.eg","Information Technology",""],["Dr.","Eman El-Sayed Sanad","i.metwaly@fci-cu.edu.eg","Information Technology",""],["Dr.","Mohamed Ahmed Wahby","m.wahby@fci-cu.edu.eg","Information Technology",""],["Dr.","Shimaa Mosaad","s.mosaad@fci-cu.edu.eg","Information Technology",""],["Dr.","Mona Solyman","mona.solyman@fci-cu.edu.eg","Information Technology",""],["Dr.","Nour El-deen Mahmoud Khalifa","nourmahmoud@fci-cu.edu.eg","Information Technology",""],["Dr.","Mohamed Hamed Nasreldin Taha","mnasrtaha@fci-cu.edu.eg","Information Technology",""],["Dr.","Waleed Mohiy El-Din Adly","w.mohiy@fci-cu.edu.eg","Information Technology",""],["Dr.","Eman Moustafa Fahmi","e.moustafa@fci-cu.edu.eg","Information Technology",""],["Prof.","Motaz Mohammed Hosny Korshid","motaz.khorshid@fci-cu.edu.eg","Decision Support",""],["Prof.","Said Aly Hassan","said@fci-cu.edu.eg","Decision Support",""],["Prof.","Assem Abd Elfatah","a.tharwat@fci-cu.edu.eg","Decision Support",""],["Prof.","Mohamed Mostafa Saleh","m.saleh@fci-cu.edu.eg","Decision Support","Vice Dean for Community Development & Environmental Development"],["Prof.","Hesham M. Abdelsalam","h.abdelsalam@fci-cu.edu.eg","Decision Support",""],["Prof.","Ehab Fahmy Elkhodary","e.elkhodary@fci-cu.edu.eg","Decision Support","Vice Dean for Educational & Student Affairs / Head of Decision Support Dept."],["Prof.","Tarek Hanafy Mohamed Aboulenien","t.hanafy@fci-cu.edu.eg","Decision Support",""],["Assoc.Prof.","Mohamed Bayoumi Aly Hassan","dr_bayoumi10@fci-cu.edu.eg","Decision Support",""],["Dr.","Amr Ibrahim Mohamed M. Ali","o.ibrahim@fci-cu.edu.eg","Decision Support",""],["Dr.","Sally Saad Kassem","s.kassem@fci-cu.edu.eg","Decision Support",""],["Dr.","Olivia Mohamed","olivia_morad@fci-cu.edu.eg","Decision Support",""],["Dr.","Ehab Zaky Elfeky","e.elfeky@fci-cu.edu.eg","Decision Support",""],["Dr.","Ayman Ahmed Sabry Abd El-Rahman","a.ghoneim@fci-cu.edu.eg","Decision Support",""],["Dr.","Elshimaa Ahmed Ramadan Elgendi","e.elgendi@fci-cu.edu.eg","Decision Support",""],["Dr.","Doaa Saleh Ali Abd El-Dayem","d.saleh@fci-cu.edu.eg","Decision Support",""],["Dr.","Ghada Mohamed Abd El-Aty Soliman","gh.tolan@fci-cu.edu.eg","Decision Support",""]];
@@ -295,7 +309,8 @@ document.getElementById('qd').addEventListener('input',renderDocs);
 document.getElementById('qt').addEventListener('input',renderTAs);
 document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{dview=b.dataset.v;document.querySelectorAll('#dtabs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('vterm').style.display=dview==='term'?'':'none';document.getElementById('vall').style.display=dview==='all'?'':'none';renderDocs()});
 renderDocs();renderTAs();
-document.getElementById('adm').innerHTML=admins.map(a=>`<div class="card"><h3>${E(a.name)}</h3><div class="sub">${E(a.role)}</div><a class="btn" href="${E(a.contact)}">${E(a.label)}</a></div>`).join('');
+function renderAdm(){document.getElementById('adm').innerHTML=admins.map(a=>`<div class="card"><h3>${E(a.name)}</h3><div class="sub">${E(a.role)}</div><a class="btn" href="${E(a.contact)}">${E(a.label)}</a></div>`).join('');}
+renderAdm();
 const groups=["Group A","Group B","Other tables"];let cur=groups[0];
 function draw(){
  document.getElementById('tabs').innerHTML=groups.map(t=>`<button class="${t===cur?'on':''}" data-t="${E(t)}">${E(t)}</button>`).join('');
@@ -311,14 +326,9 @@ const announcements=[
  {"id": "a3", "date": "2026-10-16", "title": "أجندة العام الدراسي 2026/2027", "body": "الترم الأول\n- بداية الدراسة: السبت 19 سبتمبر 2026\n- إجازة 6 أكتوبر: الثلاثاء 6 أكتوبر (اتنقلت للخميس 8 أكتوبر 2026)\n- امتحانات الميد: السبت 14 نوفمبر 2026 (معدّل، الأجندة المطبوعة مكتوب فيها 21 نوفمبر)\n- نهاية المحاضرات: الخميس 17 ديسمبر 2026\n- إعلان أعمال السنة: الأحد 27 ديسمبر 2026\n- نهاية الترم الأول: الخميس 31 ديسمبر 2026\n- الامتحانات النهائية: من السبت 2 يناير لحد الخميس 21 يناير 2027 (3 أسابيع)\n- إجازة عيد الميلاد: الخميس 7 يناير 2027\n- إجازة نصف العام: من السبت 23 يناير لحد الخميس 4 فبراير 2027\n\nالترم الثاني\n- بداية الدراسة: السبت 6 فبراير 2027\n- عيد الفطر: من الأربعاء 10 لحد السبت 13 مارس 2027\n- امتحانات الميد: من السبت 3 أبريل 2027\n- عيد تحرير سيناء: الأحد 25 أبريل 2027\n- شم النسيم: الإثنين 26 أبريل 2027\n- نهاية المحاضرات: الخميس 13 مايو 2027\n- وقفة عرفات وعيد الأضحى: من السبت 15 لحد الخميس 20 مايو 2027\n- إعلان أعمال السنة: الثلاثاء 18 مايو 2027\n- الامتحانات النهائية: من السبت 22 مايو لحد الخميس 17 يونيو 2027\n- رأس السنة الهجرية: الأحد 6 يونيو (اتنقلت للخميس 10 يونيو 2027)\n- ثورة 30 يونيو: الأربعاء 30 يونيو (اتنقلت للخميس 1 يوليو 2027)\n\nالفصل الصيفي\n- بداية الدراسة: السبت 10 يوليو 2027\n- ثورة 23 يوليو: الجمعة 23 يوليو 2027\n- امتحانات الميد: السبت 7 أغسطس 2027\n- المولد النبوي: الأحد 15 أغسطس (اتنقل للخميس 20 أغسطس 2027)\n- الامتحانات النهائية: من الإثنين 23 لحد الأربعاء 25 أغسطس 2027\n\nالمصدر: شئون العمداء، أجندة العام الدراسي 2026/2027 (الإصدار 1.0، 6 سبتمبر 2026)."},
  {"id": "a1", "date": "2026-10-15", "title": "أهلاً بيكم في موقع الدفعة", "body": "الإعلانات هتظهر هنا. الرقم الأحمر على الجرس معناه إن فيه حاجة جديدة.", "sample": true}
 ];
-// ===== NEW: Mobile push (OneSignal). Paste your App ID here. Until then, only in-page notifications work. =====
-const ONESIGNAL_APP_ID="PUT-YOUR-ONESIGNAL-APP-ID-HERE";
-const pushOn=!ONESIGNAL_APP_ID.startsWith("PUT");
-if(pushOn){
- window.OneSignalDeferred=window.OneSignalDeferred||[];
- const sc=document.createElement('script');sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";sc.defer=true;document.head.appendChild(sc);
- OneSignalDeferred.push(async OS=>{await OS.init({appId:ONESIGNAL_APP_ID})});
-}
+// ===== Backend (Firebase). Paste your project's web config and push key here. Leave the PUT- values and the site works without a backend =====
+const FIREBASE_CONFIG={apiKey:"AIzaSyALLDaeoq4W5jsMYG6WCXb1zMBdrp38bh0",authDomain:"fcai-cu-af355.firebaseapp.com",projectId:"fcai-cu-af355",storageBucket:"fcai-cu-af355.firebasestorage.app",messagingSenderId:"744423495857",appId:"1:744423495857:web:f274d6eb7efaf475006a90"};
+const VAPID_KEY="PUT-YOUR-VAPID-KEY";
 (function(){
  const bell=document.getElementById('bell'),bn=document.getElementById('bn'),ov=document.getElementById('ov'),list=document.getElementById('annlist'),nb=document.getElementById('notifbox');
  const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
@@ -327,13 +337,14 @@ if(pushOn){
  const unseen=()=>{const seen=get('annSeen');return announcements.filter(a=>!seen.includes(a.id))};
  function badge(){const n=unseen().length;bn.textContent=n>9?'9+':n;bn.classList.toggle('on',n>0);bell.setAttribute('aria-label',n?`Announcements, ${n} new`:'Announcements')}
  function notifUI(){
-  if(!('Notification' in window)){nb.innerHTML=pushOn?'<span class="note">On iPhone: tap Share, then Add to Home Screen, and open the site from the new icon to turn on notifications.</span>':'';return}
-  if(Notification.permission==='default')nb.innerHTML='<button class="pbtn" id="en" type="button">Turn on notifications</button>';
-  else if(Notification.permission==='granted')nb.innerHTML='<span class="note">Notifications are on for this browser.</span>';
+  const cl=!!window.cloudOn&&!!window.fbEnablePush,act=!!window.fbPushActive;
+  if(!('Notification' in window)){nb.innerHTML=cl?'<span class="note">On iPhone: tap Share, then Add to Home Screen, and open the site from the new icon to turn on notifications.</span>':'';return}
+  if(Notification.permission==='default'||(cl&&!act&&Notification.permission==='granted'))nb.innerHTML='<button class="pbtn" id="en" type="button">Turn on notifications</button>';
+  else if(Notification.permission==='granted')nb.innerHTML='<span class="note">Notifications are on for this device.</span>';
   else nb.innerHTML='<span class="note">Notifications are blocked. Allow them in your browser settings for this site.</span>';
   const en=document.getElementById('en');
   if(en)en.onclick=()=>{
-   if(pushOn)OneSignalDeferred.push(OS=>OS.Notifications.requestPermission().then(notifUI).catch(()=>{}));
+   if(window.fbEnablePush)window.fbEnablePush().then(notifUI).catch(()=>notifUI());
    else Notification.requestPermission().then(notifUI).catch(()=>{});
   };
  }
@@ -348,10 +359,11 @@ if(pushOn){
  document.getElementById('pc').addEventListener('click',close);
  ov.addEventListener('click',e=>{if(e.target===ov)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.annRefresh=badge;
  badge();
  // Browser notification for items this person has not been notified about yet (works while the site is open, if they allowed it)
  try{
-  if(!pushOn&&'Notification' in window&&Notification.permission==='granted'){
+  if(!window.fbPushActive&&'Notification' in window&&Notification.permission==='granted'){
    const done=get('annNotified'),fresh=unseen().filter(a=>!done.includes(a.id));
    fresh.forEach(a=>new Notification('FCAI-CU: '+a.title,{body:a.body}));
    if(fresh.length)put('annNotified',[...done,...fresh.map(a=>a.id)]);
@@ -379,7 +391,8 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const $=id=>document.getElementById(id);
 let myCourses=ld('myCourses',[]).map(c=>({id:c.id||uid(),name:c.name||'',n:c.n||12,d:c.d!==undefined?c.d:(Array.isArray(c.done)?c.done.length:0)}));
-const saveCourses=()=>sv('myCourses',myCourses);
+const touch=()=>{try{localStorage.setItem('cloudAt',String(Date.now()))}catch(e){}if(window.cloudSave)window.cloudSave()};
+const saveCourses=()=>{sv('myCourses',myCourses);touch()};
 
 $('kc').innerHTML=knownCourses.map(c=>`<option value="${E(c)}">`).join('');
 const pct=r=>Math.round(Math.min(r.d,r.n)/r.n*100);
@@ -427,7 +440,7 @@ const gpaAll=[...new Set(gpaGroups.flatMap(g=>g[1]))].sort();
 let g2=ld('myGpa2',{s:{},pg:'',ph:'',lv:1});
 if(!g2.s||typeof g2.s!=='object')g2.s={};
 if(!(g2.lv>=0&&g2.lv<gpaGroups.length))g2.lv=1;
-const saveG=()=>sv('myGpa2',g2);
+const saveG=()=>{sv('myGpa2',g2);touch()};
 const pts=g=>{const x=gradeScale.find(s=>s[0]===g);return x?x[1]:null};
 const gst=n=>g2.s[n]||(g2.s[n]={on:false,h:null,g:''});
 const normH=h=>h===0?0:(h===1||h===2?2:3);
@@ -448,13 +461,13 @@ function renderGpa(){
  $('glevel').disabled=!!q;
  const opts=g=>`<option value=""${g?'':' selected'}>-</option>`+gradeScale.map(s=>`<option value="${E(s[0])}"${s[0]===g?' selected':''}>${E(s[0])} (${s[1]})</option>`).join('');
  $('gbody').innerHTML=list.length?list.map(n=>{const s=g2.s[n]||{on:false,h:null,g:''};
-  return `<div class="gc" data-n="${E(n)}"><label class="gt"><input class="gk" type="checkbox"${s.on?' checked':''} aria-label="Include ${E(n)}"><span>${E(n)}</span></label><div class="gr"><label>Credit hours<select class="gh" aria-label="Credit hours for ${E(n)}">${[0,2,3].map(x=>`<option value="${x}"${x===hrs(s)?' selected':''}>${x}</option>`).join('')}</select></label><label>Grade<select class="gg" aria-label="Grade for ${E(n)}">${opts(s.g)}</select></label></div></div>`}).join('')
-  :'<div class="gempty">No course matches your search.</div>';
+  return `<tr data-n="${E(n)}"><td class="gt-k" style="width:2.6rem;text-align:center"><input class="gk" type="checkbox"${s.on?' checked':''} style="width:1.1rem;height:1.1rem" aria-label="Include ${E(n)}"></td><td class="gt-n" style="padding:.3rem .6rem">${E(n)}</td><td class="gt-h" data-l="Credit hours"><select class="gh" aria-label="Credit hours for ${E(n)}" style="width:100%;font:inherit;border:0;background:transparent;color:var(--text);padding:.55rem .6rem">${[0,2,3].map(x=>`<option value="${x}"${x===hrs(s)?' selected':''}>${x}</option>`).join('')}</select></td><td class="gt-g" data-l="Grade"><select class="gg" aria-label="Grade for ${E(n)}" style="width:100%;font:inherit;border:0;background:transparent;color:var(--text);padding:.55rem .6rem">${opts(s.g)}</select></td></tr>`}).join('')
+  :'<tr><td colspan="4" style="padding:1.2rem;text-align:center;color:var(--muted)">No course matches your search.</td></tr>';
  $('gpg').value=g2.pg;$('gph').value=g2.ph;
  calcGpa();
 }
 $('gbody').addEventListener('change',e=>{
- const tr=e.target.closest('.gc[data-n]');if(!tr)return;
+ const tr=e.target.closest('tr[data-n]');if(!tr)return;
  const s=gst(tr.dataset.n);
  if(e.target.classList.contains('gk'))s.on=e.target.checked;
  else if(e.target.classList.contains('gh'))s.h=Math.max(0,Math.min(12,parseFloat(e.target.value)||0));
@@ -463,7 +476,7 @@ $('gbody').addEventListener('change',e=>{
 });
 $('gbody').addEventListener('input',e=>{
  if(!e.target.classList.contains('gh'))return;
- const tr=e.target.closest('.gc[data-n]');if(!tr)return;
+ const tr=e.target.closest('tr[data-n]');if(!tr)return;
  gst(tr.dataset.n).h=Math.max(0,Math.min(12,parseFloat(e.target.value)||0));saveG();calcGpa();
 });
 $('glevel').addEventListener('change',e=>{g2.lv=+e.target.value;saveG();renderGpa()});
@@ -473,11 +486,293 @@ $('gpg').addEventListener('input',e=>{g2.pg=e.target.value;saveG();calcGpa()});
 $('gph').addEventListener('input',e=>{g2.ph=e.target.value;saveG();calcGpa()});
 renderTrack();renderGpa();
 
-const secs=["doctors","tas","courses","study","gpa","drive","admins"];
-function show(id){if(!secs.includes(id))id="doctors";secs.forEach(x=>{document.getElementById(x).classList.toggle('on',x===id);document.querySelector('nav a[href="#'+x+'"]').classList.toggle('on',x===id)});}
+
+// ===== Backend bridge: the cloud layer (Firebase, below) uses these to replace data and to sync each student's tables =====
+const isObjs=keys=>a=>Array.isArray(a)&&a.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&keys.every(k=>typeof o[k]==='string'));
+const isRows=n=>a=>Array.isArray(a)&&a.every(r=>Array.isArray(r)&&r.length>=n&&r.slice(0,n).every(x=>typeof x==='string'));
+const clone=v=>JSON.parse(JSON.stringify(v));
+// Every list the admin dashboard can edit. t = label, a = the live array, ok = shape check
+const DS={
+ doctors:{t:'Doctors of this term  [{name, course, email}]',a:doctors,ok:isObjs(['name','course','email'])},
+ termTAs:{t:'TAs of this term  [name, email, course]',a:termTAs,ok:isRows(3)},
+ staffDocs:{t:'All faculty doctors  [title, name, email, department, note]',a:staffDocs,ok:isRows(4)},
+ staffTAs:{t:'All faculty TAs  [name, email, department]',a:staffTAs,ok:isRows(3)},
+ admins:{t:'Class admins  [{name, role, contact, label}]',a:admins,ok:isObjs(['name','role','contact','label'])},
+ lectures:{t:'Lectures, Group A / B  [{day, time, course, doc, A, B, note}]',a:lectures,ok:isObjs(['day','time','course','doc'])},
+ other:{t:'Other lecture tables  [{day, time, course, doc, A, B, note}]',a:other,ok:isObjs(['day','time','course','doc'])},
+ gpaGroups:{t:'GPA courses by level  [level name, [courses]]',a:gpaGroups,ok:a=>Array.isArray(a)&&a.length>0&&a.every(g=>Array.isArray(g)&&typeof g[0]==='string'&&Array.isArray(g[1])&&g[1].every(x=>typeof x==='string'))}
+};
+const BUILTIN=clone(Object.fromEntries(Object.entries(DS).map(([k,d])=>[k,d.a])));
+const DRIVE0=document.getElementById('drivelink').href;
+window.DS=DS;window.BUILTIN=BUILTIN;
+// Apply data from the cloud. Anything missing or malformed falls back to the built-in data above.
+window.applyContent=c=>{
+ c=c||{};
+ Object.keys(DS).forEach(k=>{const v=c[k]!==undefined?c[k]:BUILTIN[k];if(DS[k].ok(v))DS[k].a.splice(0,DS[k].a.length,...clone(v))});
+ Object.keys(byCourse).forEach(k=>delete byCourse[k]);
+ doctors.forEach(d=>(byCourse[d.course]=byCourse[d.course]||[]).push(d));
+ gpaAll.splice(0,gpaAll.length,...[...new Set(gpaGroups.flatMap(g=>g[1]))].sort());
+ if(!(g2.lv>=0&&g2.lv<gpaGroups.length))g2.lv=0;
+ const u=c.settings&&c.settings.driveUrl;
+ document.getElementById('drivelink').href=/^https:\/\//.test(u||'')?u:DRIVE0;
+ renderDocs();renderTAs();renderAdm();draw();renderGpa();
+};
+// The student's own tables
+window.getUserData=()=>clone({courses:myCourses,gpa:g2});
+window.applyUserData=d=>{
+ if(Array.isArray(d.courses))myCourses=d.courses.map(c=>({id:c.id||uid(),name:String(c.name||''),n:c.n||12,d:c.d||0}));
+ if(d.gpa&&typeof d.gpa==='object'){g2=Object.assign({s:{},pg:'',ph:'',lv:1},d.gpa);if(!g2.s||typeof g2.s!=='object')g2.s={};if(!(g2.lv>=0&&g2.lv<gpaGroups.length))g2.lv=1}
+ sv('myCourses',myCourses);sv('myGpa2',g2);renderTrack();renderGpa();
+};
+// Announcements from the cloud are added after the ones written in this file
+const annStatic=announcements.slice();
+window.setRemoteAnn=l=>{announcements.splice(0,announcements.length,...annStatic,...(Array.isArray(l)?l:[]));if(window.annRefresh)window.annRefresh()};
+// Show the last data we saved instantly, even offline; the cloud layer then refreshes it
+try{const c=JSON.parse(localStorage.getItem('contentCache')||'null');if(c)applyContent(c)}catch(e){}
+try{const l=JSON.parse(localStorage.getItem('annCache')||'null');if(l)setRemoteAnn(l)}catch(e){}
+
+const secs=["doctors","tas","courses","study","gpa","drive","admins","dash"];
+function show(id){if(id==="dash"&&!window.isAdminUser)id="doctors";if(!secs.includes(id))id="doctors";secs.forEach(x=>{document.getElementById(x).classList.toggle('on',x===id);document.querySelector('nav a[href="#'+x+'"]').classList.toggle('on',x===id)});}
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);show(id);document.querySelector('main').scrollIntoView({behavior:'smooth'})}));
 show(location.hash.slice(1));
 </script>
 
+<script type="module">
+// ===== Cloud layer (Firebase). Does nothing until FIREBASE_CONFIG is filled in near the top of the first script =====
+(async function(){
+ const cfg=typeof FIREBASE_CONFIG!=='undefined'?FIREBASE_CONFIG:null;
+ if(!cfg||!cfg.apiKey||/^PUT/.test(cfg.apiKey))return;
+ const B='https://www.gstatic.com/firebasejs/10.12.2/';
+ const g=id=>document.getElementById(id);
+ let AU,FS,Mod=null,app,auth,db,messaging=null,msgOK=false;
+ try{
+  const m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  AU=m[1];FS=m[2];
+  app=m[0].initializeApp(cfg);
+  auth=AU.getAuth(app);
+  try{db=FS.initializeFirestore(app,{localCache:FS.persistentLocalCache({tabManager:FS.persistentMultipleTabManager()})})}catch(e){db=FS.getFirestore(app)}
+ }catch(e){console.warn('Cloud features unavailable',e);return}
+ try{
+  Mod=await import(B+'firebase-messaging.js');
+  msgOK=('serviceWorker' in navigator)&&('Notification' in window)&&await Mod.isSupported();
+  if(msgOK)messaging=Mod.getMessaging(app);
+ }catch(e){msgOK=false}
+ window.cloudOn=true;
+ g('acc').style.display='';
+
+ let user=null,isAdmin=false,synced=false,syncMsg='',saveT=null,fgBound=false;
+ const cache=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const pushKeyOK=()=>typeof VAPID_KEY!=='undefined'&&VAPID_KEY&&!/^PUT/.test(VAPID_KEY);
+
+ // ---------- Shared data: lists, drive link, announcements (everyone can read) ----------
+ FS.onSnapshot(FS.collection(db,'content'),snap=>{
+  const c={};
+  snap.forEach(d=>{const x=d.data();try{c[d.id]=x.json!==undefined?JSON.parse(x.json):x}catch(e){}});
+  cache('contentCache',c);window.applyContent(c);
+  if(isAdmin)loadEditor();
+ },e=>console.warn('content',e));
+ window.annRemote=[];
+ FS.onSnapshot(FS.query(FS.collection(db,'announcements'),FS.orderBy('date','desc')),snap=>{
+  const l=[];
+  snap.forEach(d=>{const x=d.data();l.push({id:'r_'+d.id,rid:d.id,date:String(x.date||''),title:String(x.title||''),body:String(x.body||'')})});
+  window.annRemote=l;cache('annCache',l);window.setRemoteAnn(l);
+  if(isAdmin)paintAnnList();
+ },e=>console.warn('announcements',e));
+
+ // ---------- Sign in ----------
+ const prov=new AU.GoogleAuthProvider();
+ async function login(){
+  try{await AU.signInWithPopup(auth,prov)}
+  catch(e){
+   if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await AU.signInWithRedirect(auth,prov)}catch(x){}}
+   else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert('Sign-in failed ('+(e.code||'error')+'). Check that this website address is listed in Firebase > Authentication > Settings > Authorized domains.');
+  }
+ }
+ AU.onAuthStateChanged(auth,async u=>{
+  user=u;isAdmin=false;synced=false;syncMsg='';
+  window.isAdminUser=false;
+  paintAccount();paintAdmin();
+  if(!u)return;
+  try{isAdmin=(await FS.getDoc(FS.doc(db,'admins',(u.email||'').toLowerCase()))).exists()}catch(e){}
+  window.isAdminUser=isAdmin;
+  await pull();
+  if(msgOK&&pushKeyOK()&&Notification.permission==='granted'&&localStorage.getItem('fcmTok'))enablePush(true).catch(()=>{});
+  paintAccount();paintAdmin();
+  if(isAdmin&&location.hash==='#dash')window.show('dash');
+ });
+
+ // ---------- Student data sync (each student can only read their own document) ----------
+ const stamp=()=>+localStorage.getItem('cloudAt')||0;
+ async function push(){
+  let at=stamp();if(!at){at=Date.now();localStorage.setItem('cloudAt',String(at))}
+  const d=window.getUserData();
+  await FS.setDoc(FS.doc(db,'users',user.uid),{courses:d.courses,gpa:d.gpa,updatedAt:at});
+  syncMsg='Saved to your account.';
+ }
+ async function pull(){
+  try{
+   const r=await FS.getDoc(FS.doc(db,'users',user.uid));
+   if(r.exists()){
+    const d=r.data(),ra=d.updatedAt||0,la=stamp();
+    if(ra>la){window.applyUserData({courses:d.courses,gpa:d.gpa});localStorage.setItem('cloudAt',String(ra));syncMsg='Loaded your saved data from your account.'}
+    else if(la>ra)await push();
+    else syncMsg='Up to date.';
+   }else await push();
+   synced=true;
+  }catch(e){console.warn('sync',e);syncMsg='Could not reach your account data. Your changes stay on this device.'}
+ }
+ window.cloudSave=()=>{
+  if(!user||!synced)return;
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>push().then(paintAccount).catch(e=>{console.warn(e);syncMsg='Could not save to your account. Will retry on the next change.';paintAccount()}),1500);
+ };
+
+ // ---------- Push notifications ----------
+ async function getTok(){
+  const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js?cfg='+encodeURIComponent(JSON.stringify(cfg)));
+  await navigator.serviceWorker.ready;
+  return Mod.getToken(messaging,{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+ }
+ async function enablePush(silent){
+  if(!msgOK){if(!silent)alert('This browser does not support push notifications. On iPhone: tap Share, then Add to Home Screen, and open the site from the new icon.');return false}
+  if(!user){if(!silent)alert('Sign in first (the person icon at the top), then turn on notifications.');return false}
+  if(!pushKeyOK()){if(!silent)alert('Push is not set up yet: the VAPID key is missing.');return false}
+  if(Notification.permission!=='granted'){
+   if(silent)return false;
+   if(await Notification.requestPermission()!=='granted')return false;
+  }
+  const t=await getTok();if(!t)return false;
+  await FS.setDoc(FS.doc(db,'tokens',t),{uid:user.uid,createdAt:FS.serverTimestamp()});
+  localStorage.setItem('fcmTok',t);window.fbPushActive=true;
+  if(!fgBound){fgBound=true;Mod.onMessage(messaging,p=>{const n=p.notification||{};try{new Notification(n.title||'FCAI-CU',{body:n.body||'',icon:'icon-192.png'})}catch(e){}})}
+  paintAccount();return true;
+ }
+ async function disablePush(){
+  const t=localStorage.getItem('fcmTok');
+  try{if(t)await FS.deleteDoc(FS.doc(db,'tokens',t))}catch(e){}
+  try{await Mod.deleteToken(messaging)}catch(e){}
+  localStorage.removeItem('fcmTok');window.fbPushActive=false;paintAccount();
+ }
+ if(pushKeyOK())window.fbEnablePush=()=>enablePush(false);
+
+ // ---------- Account panel ----------
+ const aov=g('aov');
+ g('acc').onclick=()=>{paintAccount();aov.classList.add('on')};
+ g('ac').onclick=()=>aov.classList.remove('on');
+ aov.addEventListener('click',e=>{if(e.target===aov)aov.classList.remove('on')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')aov.classList.remove('on')});
+ function paintAccount(){
+  const b=g('abody');if(!b)return;
+  g('acc').setAttribute('aria-label',user?'Account: signed in':'Sign in');
+  if(!user){
+   b.innerHTML='<p class="note">Sign in with Google to keep your courses table and GPA on your account, so they follow you to any phone or laptop, and to get notifications.</p><div class="row"><button class="pbtn" id="a-in" type="button">Sign in with Google</button></div>';
+   g('a-in').onclick=login;return;
+  }
+  const pushHtml=!pushKeyOK()?'':!msgOK?'<p class="note">Push notifications are not supported in this browser. On iPhone: tap Share, then Add to Home Screen, and open the site from the new icon.</p>'
+   :window.fbPushActive?'<p class="note">Push notifications are on for this device.</p><div class="row"><button class="pbtn" id="a-poff" type="button">Turn off notifications</button></div>'
+   :'<div class="row"><button class="pbtn" id="a-pon" type="button">Turn on notifications</button></div>';
+  b.innerHTML='<div class="card"><h3>'+E(user.displayName||'Student')+'</h3><div class="sub">'+E(user.email||'')+(isAdmin?' · Admin':'')+'</div></div>'
+   +'<p class="note" aria-live="polite">'+E(syncMsg)+'</p>'+pushHtml
+   +(isAdmin?'<div class="row"><button class="pbtn" id="a-dash" type="button">Open dashboard</button></div>':'')
+   +'<div class="row"><button class="pbtn" id="a-out" type="button">Sign out</button></div>';
+  g('a-out').onclick=()=>AU.signOut(auth);
+  const on=g('a-pon');if(on)on.onclick=()=>enablePush(false).catch(e=>alert('Could not turn on notifications ('+(e.code||e.message)+')'));
+  const off=g('a-poff');if(off)off.onclick=disablePush;
+  const d=g('a-dash');if(d)d.onclick=()=>{aov.classList.remove('on');window.show('dash');location.hash='dash'};
+ }
+
+ // ---------- Admin dashboard ----------
+ let editId=null;
+ const msg=(id,t,bad)=>{const n=g(id);if(n){n.textContent=t;n.style.color=bad?'#d6452d':'var(--muted)'}};
+ function paintAdmin(){
+  const nav=g('navdash');nav.style.display=isAdmin?'':'none';
+  const box=g('dashbody');
+  if(!isAdmin){box.innerHTML='';return}
+  box.innerHTML='<h3 class="grp">Post an announcement</h3>'
+   +'<div class="stack"><input id="an-t" placeholder="Title" maxlength="200" aria-label="Title"><textarea id="an-b" class="ta" rows="5" maxlength="8000" placeholder="Details" aria-label="Details"></textarea><input id="an-d" type="date" aria-label="Date">'
+   +'<div class="row"><button id="an-post" type="button">Post</button><button id="an-cancel" type="button" style="display:none">Cancel edit</button></div></div>'
+   +'<p class="note" id="an-msg" aria-live="polite"></p><div id="an-list"></div>'
+   +'<h3 class="grp">Site data</h3><p class="note">Pick a list, edit it, and press Save. Everyone sees the change right away. "Reset" brings back the built-in version.</p>'
+   +'<div class="stack"><select id="dt-sel" aria-label="List"></select><textarea id="dt-ta" class="ta mono" rows="16" spellcheck="false" aria-label="List data (JSON)"></textarea>'
+   +'<div class="row"><button id="dt-save" type="button">Save</button><button id="dt-reset" type="button">Reset to built-in</button></div></div><p class="note" id="dt-msg" aria-live="polite"></p>'
+   +'<h3 class="grp">Drive link</h3><div class="stack"><input id="dr-u" type="url" placeholder="https://drive.google.com/..." aria-label="Drive link"><div class="row"><button id="dr-save" type="button">Save link</button></div></div><p class="note" id="dr-msg" aria-live="polite"></p>'
+   +'<h3 class="grp">Dashboard admins</h3><p class="note">These Google accounts can use this dashboard.</p><div id="ad-list"></div>'
+   +'<div class="stack"><input id="ad-e" type="email" placeholder="Gmail address" aria-label="Gmail address"><div class="row"><button id="ad-add" type="button">Add admin</button></div></div><p class="note" id="ad-msg" aria-live="polite"></p>';
+  g('an-d').value=new Date().toISOString().slice(0,10);
+  g('an-post').onclick=postAnn;g('an-cancel').onclick=()=>resetAnnForm();
+  const sel=g('dt-sel');sel.innerHTML=Object.keys(window.DS).map(k=>'<option value="'+E(k)+'">'+E(window.DS[k].t)+'</option>').join('');
+  sel.onchange=loadEditor;g('dt-save').onclick=saveData;g('dt-reset').onclick=resetData;
+  g('dr-save').onclick=saveDrive;g('ad-add').onclick=addAdmin;
+  loadEditor();paintAnnList();paintAdmins();
+  g('dr-u').value=g('drivelink').href;
+ }
+ function resetAnnForm(){editId=null;g('an-t').value='';g('an-b').value='';g('an-d').value=new Date().toISOString().slice(0,10);g('an-post').textContent='Post';g('an-cancel').style.display='none'}
+ async function postAnn(){
+  const t=g('an-t').value.trim(),b=g('an-b').value.trim(),d=g('an-d').value||new Date().toISOString().slice(0,10);
+  if(!t||!b){msg('an-msg','Write a title and the details first.',1);return}
+  try{
+   if(editId)await FS.updateDoc(FS.doc(db,'announcements',editId),{title:t,body:b,date:d});
+   else await FS.addDoc(FS.collection(db,'announcements'),{title:t,body:b,date:d,createdAt:FS.serverTimestamp(),by:user.email});
+   msg('an-msg',editId?'Updated.':'Posted. Everyone will see it now'+(pushKeyOK()?', and phones with notifications on get a push if the push server is set up.':'.'));
+   resetAnnForm();
+  }catch(e){msg('an-msg','Could not save: '+(e.code||e.message),1)}
+ }
+ function paintAnnList(){
+  const box=g('an-list');if(!box)return;
+  const l=window.annRemote||[];
+  box.innerHTML=l.length?l.map(a=>'<div class="card" style="margin-bottom:.6rem"><h3 dir="auto">'+E(a.title)+'</h3><div class="note">'+E(a.date)+'</div><div class="row"><button class="pbtn" data-e="'+E(a.rid)+'" type="button">Edit</button><button class="pbtn" data-d="'+E(a.rid)+'" type="button">Delete</button></div></div>').join(''):'<p class="note">No announcements posted from the dashboard yet.</p>';
+  box.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{
+   const a=l.find(x=>x.rid===b.dataset.e);if(!a)return;
+   editId=a.rid;g('an-t').value=a.title;g('an-b').value=a.body;g('an-d').value=a.date;g('an-post').textContent='Save changes';g('an-cancel').style.display='';g('an-t').focus();
+  });
+  box.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{
+   if(!confirm('Delete this announcement for everyone?'))return;
+   try{await FS.deleteDoc(FS.doc(db,'announcements',b.dataset.d));if(editId===b.dataset.d)resetAnnForm()}catch(e){msg('an-msg','Could not delete: '+(e.code||e.message),1)}
+  });
+ }
+ function loadEditor(){
+  const sel=g('dt-sel'),ta=g('dt-ta');if(!sel||!ta)return;
+  ta.value=JSON.stringify(window.DS[sel.value].a,null,1);
+ }
+ async function saveData(){
+  const k=g('dt-sel').value;let v;
+  try{v=JSON.parse(g('dt-ta').value)}catch(e){msg('dt-msg','This is not valid JSON: '+e.message,1);return}
+  if(!window.DS[k].ok(v)){msg('dt-msg','The shape is wrong for this list. Check the label above the box and compare with the existing rows.',1);return}
+  try{await FS.setDoc(FS.doc(db,'content',k),{json:JSON.stringify(v),updatedAt:FS.serverTimestamp(),by:user.email});msg('dt-msg','Saved. Everyone sees it now.')}
+  catch(e){msg('dt-msg','Could not save: '+(e.code||e.message),1)}
+ }
+ async function resetData(){
+  const k=g('dt-sel').value;
+  if(!confirm('Go back to the built-in version of this list?'))return;
+  try{await FS.deleteDoc(FS.doc(db,'content',k));msg('dt-msg','Reset to the built-in version.')}
+  catch(e){msg('dt-msg','Could not reset: '+(e.code||e.message),1)}
+ }
+ async function saveDrive(){
+  const u=g('dr-u').value.trim();
+  if(!/^https:\/\//.test(u)){msg('dr-msg','The link must start with https://',1);return}
+  try{await FS.setDoc(FS.doc(db,'content','settings'),{json:JSON.stringify({driveUrl:u}),updatedAt:FS.serverTimestamp(),by:user.email});msg('dr-msg','Saved.')}
+  catch(e){msg('dr-msg','Could not save: '+(e.code||e.message),1)}
+ }
+ async function paintAdmins(){
+  const box=g('ad-list');if(!box)return;
+  try{
+   const s=await FS.getDocs(FS.collection(db,'admins'));const l=[];s.forEach(d=>l.push(d.id));l.sort();
+   const me=(user.email||'').toLowerCase();
+   box.innerHTML=l.map(e=>'<div class="row" style="align-items:center"><span>'+E(e)+'</span>'+(e===me?'<span class="note">(you)</span>':'<button class="pbtn" data-r="'+E(e)+'" type="button">Remove</button>')+'</div>').join('');
+   box.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Remove '+b.dataset.r+' from the admins?'))return;
+    try{await FS.deleteDoc(FS.doc(db,'admins',b.dataset.r));paintAdmins()}catch(e){msg('ad-msg','Could not remove: '+(e.code||e.message),1)}
+   });
+  }catch(e){box.innerHTML='<p class="note">Could not load the admin list.</p>'}
+ }
+ async function addAdmin(){
+  const e=g('ad-e').value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg('ad-msg','Enter a valid Gmail address.',1);return}
+  try{await FS.setDoc(FS.doc(db,'admins',e),{addedBy:user.email,at:FS.serverTimestamp()});g('ad-e').value='';msg('ad-msg','Added. They need to sign in with that Google account.');paintAdmins()}
+  catch(x){msg('ad-msg','Could not add: '+(x.code||x.message),1)}
+ }
+ paintAccount();
+})();
+</script>
 </body>
 </html>
