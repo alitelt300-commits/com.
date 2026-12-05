@@ -197,11 +197,11 @@ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
     <label for="g-pass" data-t="password"></label>
     <div class="gpw"><input id="g-pass" type="password" autocomplete="current-password"><button id="g-eye" type="button"></button></div>
     <button id="g-forgot" class="linkbtn" type="button" data-t="forgot"></button>
+    <p id="g-err" class="gerr" role="alert"></p>
     <button id="g-submit" class="gbtn" type="submit"></button>
    </form>
    <div class="gor"><span data-t="or"></span></div>
    <button id="g-in" class="gbtn alt" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-t="google"></span></button>
-   <p id="g-err" class="gerr" role="alert"></p>
   </div>
  </div></div>
 </div>
@@ -660,7 +660,7 @@ show(location.hash.slice(1));
  try{glang=localStorage.getItem('gateLang')==='en'?'en':'ar'}catch(e){}
  const tr=k=>GT[glang][k];
  function gerr(k,ok,extra){gk=k?{k,ok:!!ok,extra}:null;renderErr()}
- function renderErr(){const n=g('g-err');n.textContent=gk?tr(gk.k)+(gk.extra?' ('+gk.extra+')':''):'';n.classList.toggle('ok',!!(gk&&gk.ok))}
+ function renderErr(){const n=g('g-err');n.textContent=gk?tr(gk.k)+(gk.extra?' ('+gk.extra+')':''):'';n.classList.toggle('ok',!!(gk&&gk.ok));if(gk)n.scrollIntoView({block:'nearest',behavior:'smooth'})}
  function setMode(m){
   gmode=m;const up=m==='up';
   g('g-t-in').classList.toggle('on',!up);g('g-t-up').classList.toggle('on',up);
@@ -953,14 +953,14 @@ show(location.hash.slice(1));
      const h=hist[x.id],n=(x.questions||[]).length,now=Date.now(),closed=x.closesAt&&now>x.closesAt,soon=x.opensAt&&now<x.opensAt;
      const meta=(x.minutes>0?'<br>Time limit: '+x.minutes+' min':'')+(x.opensAt&&soon?'<br>Opens: '+E(fmtT(x.opensAt)):'')+(x.closesAt?'<br>'+(closed?'Closed: ':'Closes: ')+E(fmtT(x.closesAt)):'');
      return '<div class="card"><h3 dir="auto">'+E(x.title)+(x.published===false?' <span class="ntag sample">Draft</span>':'')+'</h3>'
-      +'<div class="sub">'+E([x.course,x.doctor].filter(Boolean).join(' - '))+'<br>'+n+' question'+(n===1?'':'s')+meta+'</div>'
+      +'<div class="sub">'+E([x.course,x.doctor].filter(Boolean).join(' - '))+'<br>'+n+' question'+(n===1?'':'s')+' - Total: '+qTot(x)+' marks'+meta+'</div>'
       +'<div class="note">'+(h?'Best: '+h.best+' / '+h.total+' ('+h.n+' attempt'+(h.n===1?'':'s')+')':'Not taken yet')+'</div>'
-      +'<div class="row">'+(closed?'<span class="note">This quiz is closed.</span>':soon?'<span class="note">Not open yet.</span>':'<button class="pbtn" data-start="'+E(x.id)+'" type="button">'+(h?'Try again':'Start')+'</button>')+'</div></div>'}).join('')+'</div>';
+      +'<div class="row">'+(closed?'<span class="note">This quiz is closed.</span>':soon?'<span class="note">Not open yet.</span>':(h&&x.once!==false)?'<span class="note">You already took this quiz. Your score: '+h.best+' / '+h.total+'</span>':'<button class="pbtn" data-start="'+E(x.id)+'" type="button">'+(h?'Try again':'Start')+'</button>')+'</div></div>'}).join('')+'</div>';
   g('qz-f').onchange=e=>{qv.filter=e.target.value;paintQuiz()};
   g('qz-name').oninput=e=>{qName=e.target.value;lsSet('qzName_'+user.uid,qName)};
   b.querySelectorAll('[data-start]').forEach(x=>x.onclick=()=>startQuiz(x.dataset.start));
  }
- function startQuiz(id){
+ async function startQuiz(id){
   const nm=g('qz-name');if(nm)qName=nm.value;
   qName=qName.replace(/\s+/g,' ').trim();
   if(qName.length<3||qName.split(' ').length<2){alert('Please write your full name (first and last name) before starting the quiz.');if(nm){nm.focus();nm.scrollIntoView({block:'center'})}else{qv.m='list';paintQuiz()}return}
@@ -969,6 +969,11 @@ show(location.hash.slice(1));
   const now=Date.now();
   if(q.closesAt&&now>q.closesAt){alert('This quiz is closed.');paintQuiz();return}
   if(q.opensAt&&now<q.opensAt){alert('This quiz opens on '+fmtT(q.opensAt)+'.');return}
+  if(q.once!==false){
+   let taken=!!hist[q.id];
+   if(!taken){try{const sn=await FS.getDocs(FS.collection(db,'users',user.uid,'attempts'));sn.forEach(d=>{if(d.data().quizId===q.id)taken=true})}catch(e){console.warn('check',e);alert('Could not check your previous attempts. Check your internet and try again.');return}}
+   if(taken){alert('You already took this quiz. It can be taken only once.');await loadHist();qv.m='list';paintQuiz();return}
+  }
   const n=q.questions.length,lim=q.minutes>0?now+q.minutes*60000:0,cl=q.closesAt||0,dl=lim&&cl?Math.min(lim,cl):(lim||cl);
   clearInterval(qTimer);
   qv={m:'run',deadline:dl,timeUp:false,quiz:q,pos:0,ans:Array(n).fill(-1),order:shuf([...Array(n).keys()]),perm:q.questions.map(z=>shuf([...Array(z.o.length).keys()])),score:0,saved:'',filter:qv.filter};
@@ -983,7 +988,7 @@ show(location.hash.slice(1));
  }
  function paintRun(b){
   const q=qv.quiz,n=q.questions.length,qi=qv.order[qv.pos],Q=q.questions[qi],last=qv.pos===n-1;
-  b.innerHTML='<h3 dir="auto" style="margin:0">'+E(q.title)+'</h3><p class="note" dir="auto">'+E(qName)+'</p><p class="note">Question '+(qv.pos+1)+' of '+n+(qv.deadline?'<span id="qz-timer" style="float:right;font-weight:700" role="timer"></span>':'')+'</p>'
+  b.innerHTML='<h3 dir="auto" style="margin:0">'+E(q.title)+'</h3><p class="note" dir="auto">'+E(qName)+'</p><p class="note">Question '+(qv.pos+1)+' of '+n+' - '+qPts(Q)+' pt'+(qPts(Q)===1?'':'s')+(qv.deadline?'<span id="qz-timer" style="float:right;font-weight:700" role="timer"></span>':'')+'</p>'
    +'<div class="bar"><i style="width:'+Math.round(qv.pos/n*100)+'%"></i></div>'
    +'<p dir="auto" style="font-size:1.1rem;font-weight:600;white-space:pre-line">'+E(Q.q)+'</p>'
    +qv.perm[qi].map(oi=>'<button class="qopt'+(qv.ans[qi]===oi?' sel':'')+'" data-o="'+oi+'" type="button" dir="auto">'+E(Q.o[oi])+'</button>').join('')
@@ -999,42 +1004,45 @@ show(location.hash.slice(1));
  }
  async function finishQuiz(){
   clearInterval(qTimer);
-  const q=qv.quiz;let sc=0;q.questions.forEach((z,i)=>{if(qv.ans[i]===z.a)sc++});
+  const q=qv.quiz;let sc=0;q.questions.forEach((z,i)=>{if(qv.ans[i]===z.a)sc+=qPts(z)});sc=Math.round(sc*100)/100;const tot=qTot(q);
   qv.score=sc;qv.m='result';qv.saved='Saving your result...';paintQuiz();
   try{
-   await FS.addDoc(FS.collection(db,'users',user.uid,'attempts'),{quizId:q.id,quizTitle:String(q.title||''),course:String(q.course||''),score:sc,total:q.questions.length,answers:qv.ans,email:user.email||'',name:qName,at:FS.serverTimestamp()});
-   const h=hist[q.id]||(hist[q.id]={n:0,best:-1,total:0});h.n++;if(sc>h.best){h.best=sc}h.total=q.questions.length;
+   await FS.addDoc(FS.collection(db,'users',user.uid,'attempts'),{quizId:q.id,quizTitle:String(q.title||''),course:String(q.course||''),score:sc,total:tot,answers:qv.ans,email:user.email||'',name:qName,at:FS.serverTimestamp()});
+   const h=hist[q.id]||(hist[q.id]={n:0,best:-1,total:0});h.n++;if(sc>h.best){h.best=sc}h.total=tot;
    qv.saved='Result saved on your account.';
   }catch(e){console.warn(e);qv.saved='Could not save this result ('+(e.code||'error')+'). Your score is shown below.'}
   if(qv.m==='result')paintQuiz();
  }
  function paintResult(b){
-  const q=qv.quiz,n=q.questions.length,pc=Math.round(qv.score/n*100);
+  const q=qv.quiz,n=qTot(q),pc=Math.round(qv.score/n*100);
   b.innerHTML='<h3 dir="auto" style="margin:0">'+E(q.title)+'</h3><div class="qscore">'+qv.score+' / '+n+'</div><p class="note" style="text-align:center">'+pc+'%</p>'+(qv.timeUp?'<p class="note" style="text-align:center;color:#d6452d">Time is up. Questions left unanswered count as wrong.</p>':'')+'<p class="note" style="text-align:center" aria-live="polite">'+E(qv.saved)+'</p>'
-   +'<div class="row" style="justify-content:center"><button class="pbtn" id="qz-again" type="button">Try again</button><button class="pbtn" id="qz-list" type="button">All quizzes</button></div>'
+   +'<div class="row" style="justify-content:center">'+(q.once!==false?'':'<button class="pbtn" id="qz-again" type="button">Try again</button>')+'<button class="pbtn" id="qz-list" type="button">All quizzes</button></div>'
    +'<h3 class="grp">Review</h3>'
    +qv.order.map((qi,k)=>{const Q=q.questions[qi],ch=qv.ans[qi];
-     return '<div class="card" style="margin-bottom:.7rem"><p dir="auto" style="margin:0 0 .4rem;font-weight:600;white-space:pre-line">'+(k+1)+'. '+E(Q.q)+'</p>'
+     return '<div class="card" style="margin-bottom:.7rem"><p dir="auto" style="margin:0 0 .4rem;font-weight:600;white-space:pre-line">'+(k+1)+'. '+E(Q.q)+' <span class="note">('+qPts(Q)+' pt'+(qPts(Q)===1?'':'s')+')</span></p>'
       +Q.o.map((t,oi)=>'<div class="qopt'+(oi===Q.a?' ok':(oi===ch?' bad':''))+'" dir="auto" style="cursor:default">'+E(t)+(oi===Q.a?' (correct)':'')+(oi===ch&&oi!==Q.a?' (your answer)':'')+'</div>').join('')
       +(ch<0?'<p class="note">Not answered.</p>':'')+(Q.e?'<div class="qexp" dir="auto">'+E(Q.e)+'</div>':'')+'</div>'}).join('');
-  g('qz-again').onclick=()=>startQuiz(q.id);
+  const ag=g('qz-again');if(ag)ag.onclick=()=>startQuiz(q.id);
   g('qz-list').onclick=()=>{qv.m='list';paintQuiz();window.scrollTo({top:0})};
  }
 
  // ---------- Quiz admin: build, publish, delete, see results ----------
- function newBq(){return {id:null,title:'',course:'',doctor:'',published:true,minutes:0,opensAt:0,closesAt:0,questions:[{q:'',o:['','','',''],a:0,e:''}]}}
+ const qPts=z=>z&&z.p>0?z.p:1;
+ const qTot=q=>Math.round((q.questions||[]).reduce((a,z)=>a+qPts(z),0)*100)/100;
+ function newBq(){return {id:null,title:'',course:'',doctor:'',published:true,once:true,minutes:0,opensAt:0,closesAt:0,questions:[{q:'',o:['','','',''],a:0,e:'',p:1}]}}
  function parseBulk(t){
   const out=[];let skipped=0;
   String(t).replace(/\r/g,'').split(/\n\s*\n+/).forEach(blk=>{
    const L=blk.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return;
    const q=L[0].replace(/^(\d+\s*[\).:-]|q\s*\d*\s*[:.)-])\s*/i,'').trim();
-   const o=[];let a=-1,e='';
+   const o=[];let a=-1,e='',pt=1;
    L.slice(1).forEach(l=>{
+    const pm=l.match(/^(?:points?|marks?|pts?)\s*[:-]\s*(\d+(?:\.\d+)?)/i);if(pm){pt=parseFloat(pm[1])||1;return}
     const em=l.match(/^(?:explanation|why)\s*[:-]\s*(.*)$/i);if(em){e=em[1];return}
     const m=l.match(/^(\*?)\s*(?:[A-Fa-f]|[1-6])\s*[\).:-]\s*(.*?)\s*(\*?)$/);
     if(m){o.push(m[2]);if(m[1]||m[3])a=o.length-1}
    });
-   if(q&&o.length>=2&&a>=0)out.push({q,o,a,e});else skipped++;
+   if(q&&o.length>=2&&a>=0)out.push({q,o,a,e,p:pt});else skipped++;
   });
   return {out,skipped};
  }
@@ -1047,7 +1055,7 @@ show(location.hash.slice(1));
      +'<div class="row"><button class="pbtn" data-qe="'+E(x.id)+'" type="button">Edit</button><button class="pbtn" data-qp="'+E(x.id)+'" type="button">'+(x.published===false?'Publish':'Unpublish')+'</button><button class="pbtn" data-qr="'+E(x.id)+'" type="button">Results</button><button class="pbtn" data-qd="'+E(x.id)+'" type="button">Delete</button></div></div>').join(''):'<p class="note">No quizzes yet.</p>')
    +'<p class="note" id="qa-msg" aria-live="polite"></p>';
   g('qa-new').onclick=()=>{bq=newBq();paintQuizAdmin()};
-  box.querySelectorAll('[data-qe]').forEach(x=>x.onclick=()=>{const q=quizzes.find(z=>z.id===x.dataset.qe);if(!q)return;bq={id:q.id,title:q.title||'',course:q.course||'',doctor:q.doctor||'',published:q.published!==false,minutes:q.minutes||0,opensAt:q.opensAt||0,closesAt:q.closesAt||0,questions:JSON.parse(JSON.stringify(q.questions||[]))};paintQuizAdmin()});
+  box.querySelectorAll('[data-qe]').forEach(x=>x.onclick=()=>{const q=quizzes.find(z=>z.id===x.dataset.qe);if(!q)return;bq={id:q.id,title:q.title||'',course:q.course||'',doctor:q.doctor||'',published:q.published!==false,once:q.once!==false,minutes:q.minutes||0,opensAt:q.opensAt||0,closesAt:q.closesAt||0,questions:JSON.parse(JSON.stringify(q.questions||[]))};paintQuizAdmin()});
   box.querySelectorAll('[data-qp]').forEach(x=>x.onclick=async()=>{const q=quizzes.find(z=>z.id===x.dataset.qp);try{await FS.updateDoc(FS.doc(db,'quizzes',x.dataset.qp),{published:q.published===false})}catch(e){msg('qa-msg','Could not change: '+(e.code||e.message),1)}});
   box.querySelectorAll('[data-qd]').forEach(x=>x.onclick=async()=>{if(!confirm('Delete this quiz? Students will no longer see it.'))return;try{await FS.deleteDoc(FS.doc(db,'quizzes',x.dataset.qd))}catch(e){msg('qa-msg','Could not delete: '+(e.code||e.message),1)}});
   box.querySelectorAll('[data-qr]').forEach(x=>x.onclick=()=>showResults(x.dataset.qr));
@@ -1061,16 +1069,17 @@ show(location.hash.slice(1));
    +'<label style="display:flex;flex-direction:column;gap:.25rem">Opens at (optional)<input id="qb-o" type="datetime-local" value="'+toLocalInput(bq.opensAt)+'"></label>'
    +'<label style="display:flex;flex-direction:column;gap:.25rem">Closes at (optional)<input id="qb-x" type="datetime-local" value="'+toLocalInput(bq.closesAt)+'"></label>'
    +'<label style="display:flex;gap:.5rem;align-items:center"><input id="qb-p" type="checkbox" style="width:auto"'+(bq.published?' checked':'')+'> Visible to students</label>'
-   +'<details><summary>Paste many questions at once</summary><p class="note">Leave a blank line between questions. Start options with A) B) C) D) and put a * after the right one. An optional line "Explanation: ..." follows.</p><textarea id="qb-bulk" class="ta mono" rows="8" placeholder="1. What does CPU stand for?\nA) Central Processing Unit*\nB) Computer Personal Unit\nC) Central Program Utility\nExplanation: the processor that runs instructions."></textarea><div class="row"><button id="qb-addbulk" type="button">Add these questions</button></div></details>'
+   +'<label style="display:flex;gap:.5rem;align-items:center"><input id="qb-once" type="checkbox" style="width:auto"'+(bq.once?' checked':'')+'> One attempt only (a student cannot retake it)</label>'
+   +'<details><summary>Paste many questions at once</summary><p class="note">Leave a blank line between questions. Start options with A) B) C) D) and put a * after the right one. An optional line "Explanation: ..." and an optional line "Points: 2" (default 1 point) follow.</p><textarea id="qb-bulk" class="ta mono" rows="8" placeholder="1. What does CPU stand for?\nA) Central Processing Unit*\nB) Computer Personal Unit\nC) Central Program Utility\nExplanation: the processor that runs instructions."></textarea><div class="row"><button id="qb-addbulk" type="button">Add these questions</button></div></details>'
    +'<div id="qb-qs">'+bq.questions.map((z,i)=>qBlock(z,i)).join('')+'</div>'
    +'<div class="row"><button id="qb-addq" type="button">Add question</button></div>'
    +'<div class="row"><button id="qb-save" type="button">Save quiz</button><button id="qb-cancel" type="button">Cancel</button></div><p class="note" id="qb-msg" aria-live="polite"></p></div>';
-  g('qb-t').oninput=e=>bq.title=e.target.value;g('qb-c').oninput=e=>bq.course=e.target.value;g('qb-d').oninput=e=>bq.doctor=e.target.value;g('qb-p').onchange=e=>bq.published=e.target.checked;
+  g('qb-t').oninput=e=>bq.title=e.target.value;g('qb-c').oninput=e=>bq.course=e.target.value;g('qb-d').oninput=e=>bq.doctor=e.target.value;g('qb-p').onchange=e=>bq.published=e.target.checked;g('qb-once').onchange=e=>bq.once=e.target.checked;
   g('qb-m').oninput=e=>bq.minutes=Math.max(0,Math.min(600,parseInt(e.target.value)||0));
   g('qb-o').onchange=e=>bq.opensAt=e.target.value?new Date(e.target.value).getTime():0;
   g('qb-x').onchange=e=>bq.closesAt=e.target.value?new Date(e.target.value).getTime():0;
   const qs=g('qb-qs');
-  qs.oninput=e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(k==='q')bq.questions[i].q=t.value;else if(k==='e')bq.questions[i].e=t.value;else if(k==='o')bq.questions[i].o[+t.dataset.o]=t.value};
+  qs.oninput=e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(k==='q')bq.questions[i].q=t.value;else if(k==='e')bq.questions[i].e=t.value;else if(k==='o')bq.questions[i].o[+t.dataset.o]=t.value;else if(k==='p')bq.questions[i].p=parseFloat(t.value)||0};
   qs.onchange=e=>{const t=e.target;if(t.dataset.k==='a')bq.questions[+t.dataset.i].a=+t.dataset.o};
   qs.onclick=e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.i,z=bq.questions[i];
    if(t.dataset.x==='dq'){bq.questions.splice(i,1);if(!bq.questions.length)bq.questions.push(newBq().questions[0]);paintQuizAdmin()}
@@ -1084,7 +1093,7 @@ show(location.hash.slice(1));
  }
  function qBlock(z,i){
   return '<div class="card" style="margin-bottom:.7rem"><div class="phead"><strong>Question '+(i+1)+'</strong><button class="pbtn" data-x="dq" data-i="'+i+'" type="button">Remove</button></div>'
-   +'<textarea class="ta" rows="2" data-k="q" data-i="'+i+'" placeholder="Question text" maxlength="500" aria-label="Question '+(i+1)+'" style="margin:.4rem 0">'+E(z.q)+'</textarea>'
+   +'<label style="display:flex;align-items:center;gap:.5rem;margin:.3rem 0">Points <input type="number" data-k="p" data-i="'+i+'" min="0.5" max="100" step="0.5" value="'+qPts(z)+'" style="width:5rem"></label><textarea class="ta" rows="2" data-k="q" data-i="'+i+'" placeholder="Question text" maxlength="500" aria-label="Question '+(i+1)+'" style="margin:.4rem 0">'+E(z.q)+'</textarea>'
    +z.o.map((t,o)=>'<div class="row" style="flex-wrap:nowrap;align-items:center;margin:.25rem 0"><input type="radio" name="qa'+i+'" data-k="a" data-i="'+i+'" data-o="'+o+'"'+(z.a===o?' checked':'')+' style="width:auto;flex:none" aria-label="Correct answer: option '+(o+1)+'"><input data-k="o" data-i="'+i+'" data-o="'+o+'" value="'+E(t)+'" placeholder="Option '+(o+1)+'" maxlength="300" aria-label="Option '+(o+1)+'"><button class="pbtn" data-x="do" data-i="'+i+'" data-o="'+o+'" type="button" aria-label="Remove option">x</button></div>').join('')
    +'<div class="row"><button class="pbtn" data-x="ao" data-i="'+i+'" type="button">Add option</button></div>'
    +'<input data-k="e" data-i="'+i+'" value="'+E(z.e||'')+'" placeholder="Explanation (optional)" maxlength="500" aria-label="Explanation" style="margin-top:.3rem"></div>';
@@ -1098,10 +1107,10 @@ show(location.hash.slice(1));
    const o=[];let a=-1;z.o.forEach((x,k)=>{if(x.trim()){if(k===z.a)a=o.length;o.push(x.trim())}});
    if(o.length<2){msg('qb-msg','Question '+(i+1)+' needs at least two options.',1);return}
    if(a<0){msg('qb-msg','Question '+(i+1)+': pick the right answer with the round button.',1);return}
-   qs.push({q:z.q.trim(),o,a,e:(z.e||'').trim()});
+   qs.push({q:z.q.trim(),o,a,e:(z.e||'').trim(),p:z.p>0?Math.min(100,z.p):1});
   }
   if(bq.opensAt&&bq.closesAt&&bq.closesAt<=bq.opensAt){msg('qb-msg','The closing time must be after the opening time.',1);return}
-  const data={title:t,course:bq.course.trim(),doctor:bq.doctor.trim(),questions:qs,published:!!bq.published,minutes:bq.minutes||0,opensAt:bq.opensAt||0,closesAt:bq.closesAt||0,updatedAt:FS.serverTimestamp()};
+  const data={title:t,course:bq.course.trim(),doctor:bq.doctor.trim(),questions:qs,published:!!bq.published,once:!!bq.once,minutes:bq.minutes||0,opensAt:bq.opensAt||0,closesAt:bq.closesAt||0,updatedAt:FS.serverTimestamp()};
   try{
    if(bq.id)await FS.updateDoc(FS.doc(db,'quizzes',bq.id),data);
    else await FS.addDoc(FS.collection(db,'quizzes'),Object.assign(data,{createdAt:FS.serverTimestamp(),by:user.email}));
